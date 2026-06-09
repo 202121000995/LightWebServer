@@ -1,0 +1,35 @@
+============================================
+  轻量网页服务器 - 使用说明
+============================================
+
+文件说明:
+  LWS_Launcher.exe      ← 主启动器（双击这个，零依赖，任何系统可运行）
+  SimpleWebServer.exe   ← 网页服务器（需要 .NET 4.8）
+  www\                  ← 网站根目录（把你的网站文件放这里）
+
+如何使用:
+  1. 双击 LWS_Launcher.exe
+  2. 自动检测 .NET 4.8 是否安装
+  3. 如未安装 → 自动下载安装 .NET 4.8
+  4. 安装完成后自动启动服务器
+  5. 在浏览器访问 http://你设置的端口
+
+证书功能:
+  在服务器界面填入域名 → 点击"申请免费证书" → 自动申请 Let's Encrypt 证书
+  申请成功后自动启动 HTTPS 服务
+
+  ZeroSSL IP 证书:
+    切换到 "ZeroSSL IP证书" 标签
+    填入 EAB 密钥（在 https://app.zerossl.com 注册获取）
+    填入服务器公网 IP → 点击"申请"
+
+系统要求:
+  主程序需要 .NET Framework 4.8
+  Windows 7 / 2008 R2 需要安装 KB 补丁支持 TLS 1.2
+  管理员权限运行（绑定证书需要）
+
+注意:
+  SimpleWebServer_v2.exe 是带图标的最新版本
+  如果 SimpleWebServer.exe 被旧进程占用无法替换
+  请重启电脑后，将 SimpleWebServer_v2.exe
+  重命名为 SimpleWebServer.exe 覆盖旧文件

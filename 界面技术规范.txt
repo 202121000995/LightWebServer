@@ -1,0 +1,127 @@
+========================================================
+  界面技术规范 - 轻量网页服务器 (WinForms)
+========================================================
+
+一、框架技术
+  - Windows Forms (.NET 4.0, C# 5)
+  - 主容器: TabControl (Dock=Fill)
+  - 布局容器: TableLayoutPanel (表格布局)
+  - 内容容器: GroupBox (分组框)
+
+二、TabControl 结构
+  TabControl (_tabs, Dock=Fill)
+  ├─ TabPage " 服务器设置 " (_tabHome)
+  │   └─ TableLayoutPanel p1 (Dock=Fill, Padding=10)
+  │       ├─ Row 0 (170px) GroupBox sg " 服务器设置 "
+  │       │   └─ TableLayoutPanel sl (Dock=Fill, Padding=12)
+  │       ├─ Row 1 (200px) GroupBox cg " 证书管理 (Let's Encrypt) "
+  │       │   └─ TableLayoutPanel cl (Dock=Fill, Padding=12)
+  │       └─ Row 2 (100%)  GroupBox lg " 日志输出 "
+  │           └─ TextBox _txtLog (Dock=Fill, Multiline, ReadOnly)
+  │
+  └─ TabPage " ZeroSSL IP证书 " (_tabZero)
+      └─ TableLayoutPanel p2 (Dock=Fill, Padding=20)
+          ├─ Row 0 (AutoSize) GroupBox zeroBox " ZeroSSL IP 证书配置 " (H=300)
+          │   └─ TableLayoutPanel zl (Dock=Fill, Padding=16)
+          └─ Row 1 (AutoSize) Label note (说明文字)
+
+三、TableLayoutPanel 参数规则
+
+  - ColumnCount: 列数
+  - RowCount: 行数
+  - ColumnStyles: 每列的宽度类型
+      * SizeType.Absolute = 固定像素
+      * SizeType.Percent = 百分比
+      * SizeType.AutoSize = 自动适配内容
+  - RowStyles: 每行的高度类型
+      * SizeType.Absolute = 固定像素
+      * SizeType.Percent = 百分比  
+      * SizeType.AutoSize = 自动适配内容
+
+四、控件定位方式
+
+  所有控件通过 TableLayoutPanel 的网格定位:
+    panel.Controls.Add(控件, 列索引, 行索引)
+    panel.SetColumnSpan(控件, 跨列数)  // 跨越多列
+
+  控件本身不设 Location 坐标, 由 TableLayoutPanel 自动排列。
+  行高和列宽由 RowStyles/ColumnStyles 统一控制。
+
+五、各 TableLayoutPanel 详细参数
+
+  === p1 (首页主布局) ===
+    ColumnCount=1, RowCount=3
+    Rows: [Abs 170] [Abs 200] [Per 100]
+
+  === sl (服务器设置) ===
+    ColumnCount=4, RowCount=3
+    Padding=12
+    Cols: [Abs 155] [Abs 120] [Auto] [Per 100]
+    Rows: [Abs 42] [Abs 48] [Abs 36]
+    
+    Row0: Col0(Label "监听端口:") Col1(_txtPort W=65) Col2(_rbHttp) Col3(_rbHttps)
+    Row1: Col0(_btnToggle W=90,H=24)  Col3(_chkAutoStart)
+    Row2: Col0-3(_lblStatus 状态: 已停止)
+
+  === cl (证书管理) ===
+    ColumnCount=4, RowCount=4
+    Padding=12
+    Cols: [Abs 80] [Per 100] [Abs 135] [Abs 135]
+    Rows: [Abs 42] [Abs 48] [Abs 36] [Abs 36]
+    
+    Row0: Col0(Label "域名：") Col1-3(_txtDomain)
+    Row1: Col0-3(_btnDomainCert W=88,H=22)
+    Row2: Col0-3(_lblCert 证书: 未申请)
+    Row3: Col0(_chkAutoRenew) Col1(_numRenewDays W=55) Col2(Label "天前续签")
+
+  === zl (ZeroSSL) ===
+    ColumnCount=2, RowCount=7
+    Padding=16
+    Cols: [Abs 120] [Per 100]
+    Rows: [Abs 40] [Abs 40] [Abs 40] [Abs 50] [Abs 6] [Abs 36] [Abs 36]
+    
+    Row0: Col0(Label "EAB Key:") Col1(_txtEabKey)
+    Row1: Col0(Label "EAB HMAC Key:") Col1(_txtEabHmac)
+    Row2: Col0(Label "目标 IP:") Col1(_txtZeroIp)
+    Row3: Col0-1(_btnZeroCert W=148,H=24)
+    Row4: (间隔)
+    Row5: Col0-1(_lblZeroStatus 状态: 未申请)
+    Row6: Col0(_chkZeroAutoRenew) Col1(FlowLayoutPanel [10][天])
+
+六、所有设置了固定尺寸的控件
+
+  控件名        属性     值
+  _txtPort      Width    65
+  _btnToggle    Width    90
+  _btnToggle    Height   24
+  _btnDomainCert Width   88
+  _btnDomainCert Height  22
+  _numRenewDays Width    55
+  _numZeroRenewDays Width 55
+  zeroBox       Height   300
+  _btnZeroCert  Width    148
+  _btnZeroCert  Height   24
+
+七、修改布局的方法
+
+  方法1: 修改 RowStyles 行高/ ColumnStyles 列宽
+    直接改数值即可, 不需要动控件位置。
+
+  方法2: 修改控件的 Width/Height
+    在 new Control { ... } 里改。
+
+  方法3: 增加/删除行或列
+    需要同时改 RowCount/ColumnCount,
+    RowStyles/ColumnStyles 列表,
+    以及所有 Controls.Add 的行列索引。
+
+  方法4: 调整 GroupBox/Form 高度
+    父级的 RowStyles 行高需要相应调整。
+    例如增加 sl 的行高 → p1.Row0 需要增大。
+
+八、注意事项
+  - Padding 值影响内边距 (单位像素)
+  - Dock=Fill 使控件填满容器单元格
+  - 字体: "Microsoft YaHei", 9F (全程序统一)
+  - AutoSize=true 的标签文字宽度随内容变化
+  - 避免将控件 Padding 设得太大挤占内容

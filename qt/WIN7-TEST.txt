@@ -1,0 +1,28 @@
+轻量网页服务器 - Windows 老系统 x86 测试版
+=============================================
+
+1. 请解压完整目录，不要只复制 LightWebServer.exe。
+2. 双击 LightWebServer.exe。
+3. 默认端口为 8080，点击“启动服务器”。
+4. 在浏览器访问 http://127.0.0.1:8080/。
+5. 网站文件位于 www 目录。
+
+本版已恢复：
+
+- HTTP 与 HTTPS 静态网站服务
+- PEM 证书与私钥加载
+- HTTP 80 端口自动跳转 HTTPS
+- Let's Encrypt 域名证书申请与自动续签
+- ZeroSSL 公网 IP 证书申请与自动续签
+- 配置保存和开机自动启动
+- 内置 32 位 OpenSSL 1.1.1，不需要另装运行库
+
+证书申请测试要求：
+
+- 域名或公网 IP 必须指向这台 Windows 7 电脑
+- 路由器和防火墙必须允许公网访问 TCP 80；证书成功后程序会启动 HTTPS 443，并让 HTTP 80 自动跳转到 HTTPS
+- 如果日志显示已经收到 /.well-known/acme-challenge/ 请求，但随后提示 secondary validation Timeout during connect，说明部分证书验证节点连不到本机 80 端口，请重点检查云服务器安全组、Windows 防火墙、路由端口映射、机房/运营商防火墙或 CDN 代理。
+- 证书和私钥会保存在程序目录 certs 下，并写入 server.ini；下次启动会直接复用，不需要重新申请
+- ZeroSSL 需要填写账号中的 EAB Key 和 EAB HMAC Key
+
+建议依次测试程序启动、HTTP、手动 HTTPS、证书申请、自动跳转和重启后配置恢复。

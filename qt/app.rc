@@ -1,0 +1,28 @@
+#include <windows.h>
+
+IDI_APP_ICON ICON "app.ico"
+
+1 RT_MANIFEST "win7.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 5,0,0,0
+ PRODUCTVERSION 5,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "FileDescription", "Light Web Server\0"
+            VALUE "FileVersion", "5.0.0\0"
+            VALUE "ProductName", "Light Web Server Qt\0"
+            VALUE "ProductVersion", "5.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

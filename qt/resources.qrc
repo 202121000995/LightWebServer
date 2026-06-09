@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="www/index.html">../www/index.html</file>
+    </qresource>
+</RCC>
